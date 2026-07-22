@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Union
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
@@ -33,8 +33,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 )
 def login(
     body: LoginRequest,
-    db: Session = Depends(get_db),
-) -> Union[TokenResponse, JSONResponse]:
+    db: Annotated[Session, Depends(get_db)],
+) -> TokenResponse | JSONResponse:
     """Exchange a valid email/password pair for a short-lived JWT access token.
 
     Login failures always return the same 401 body regardless of whether
@@ -53,4 +53,4 @@ def login(
                 )
             ).model_dump(),
         )
-    return TokenResponse(accessToken=access_token)
+    return TokenResponse(access_token=access_token)

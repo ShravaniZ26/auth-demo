@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta, timezone
-from typing import Optional
 
 from jose import jwt
 from passlib.context import CryptContext
@@ -42,7 +41,7 @@ class AuthService:
         Raises InvalidCredentialsError for any mismatch so that the
         calling layer can return a single opaque error message (NFR-03).
         """
-        user: Optional[User] = (
+        user: User | None = (
             self._db.query(User).filter(User.email == email).first()
         )
         if user is None or not _pwd_context.verify(password, user.password_hash):

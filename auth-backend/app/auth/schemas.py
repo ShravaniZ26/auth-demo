@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List, Optional
-
 from pydantic import BaseModel, EmailStr, Field
 
 
@@ -11,19 +9,19 @@ class LoginRequest(BaseModel):
 
 
 class TokenResponse(BaseModel):
-    accessToken: str
-    tokenType: str = "bearer"
+    access_token: str
+    token_type: str = "bearer"
 
 
 class ErrorDetail(BaseModel):
-    field: Optional[str] = None
+    field: str | None = None
     message: str
 
 
 class ErrorBody(BaseModel):
     code: str
     message: str
-    details: Optional[List[ErrorDetail]] = None
+    details: list[ErrorDetail] | None = None
 
 
 class ErrorResponse(BaseModel):
